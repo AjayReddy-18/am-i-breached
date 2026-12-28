@@ -13,9 +13,11 @@
 <main class="wrap">
 <section class="hero">
 <h1>Customer lookup</h1>
-<p>Enter a phone number with country code to find customer records.</p>
-<form><label><i data-icon="phone"></i><input aria-label="Phone number" autocomplete="off" type="tel" placeholder="+91 00000 00000" required maxlength="30"></label>
-<button class="primary" id="search"><i data-icon="search"></i>Search</button></form>
+<p>Select a country code and enter a 10-digit phone number.</p>
+<form>
+<select id="code" aria-label="Country calling code"><option selected>+91</option></select>
+<label><i data-icon="phone"></i><input aria-label="Phone number" autocomplete="off" type="tel" inputmode="numeric" placeholder="10-digit number" required pattern="[0-9]{10}" maxlength="10"></label>
+<button class="primary" id="search" disabled><i data-icon="search"></i>Search</button></form>
 </section>
 <div class="row toolbar"><h2>Customer records</h2><span id="count" aria-live="polite"></span>
 <div class="nav"><button id="prev" disabled><i data-icon="left"></i>Previous</button><button id="next" disabled>Next<i data-icon="right"></i></button></div></div>
@@ -23,5 +25,5 @@
 <article></article>
 </main>
 <footer>Developed by <a href="https://github.com/AjayReddy-18/" target="_blank" rel="noopener noreferrer">Ajay Reddy <span aria-hidden="true">↗</span></a></footer>
-<dialog><h2>Using Trace</h2><p>Search by phone number, including the country code. Use Next to browse matches and load another page when available. Previous returns to records already loaded.</p><p>Demo mode shows fictional records for every search. Copy record places all displayed fields on your clipboard.</p><button class="primary" id="close">Got it</button></dialog>
+<dialog><h2>Using Trace</h2><p>Choose the country code and enter exactly 10 digits. Use Next to browse matches and load another page when available. Previous returns to records already loaded.</p><p>Demo mode shows fictional records for every search. Copy record places all displayed fields on your clipboard.</p><button class="primary" id="close">Got it</button></dialog>
 </html>

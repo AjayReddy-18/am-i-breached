@@ -70,3 +70,28 @@ test('server forwards only expected fields and uses server credentials',async t=
     ['https://backend.invalid/api/page','POST','Bearer test-key',{cursor:'abc'}]
   ])
 })
+
+test('only a recognized calling code plus exactly ten digits reaches the backend',async t=>{
+  process.env.API_HOST='https://backend.invalid'
+  process.env.API_KEY='test-key'
+  process.env.PORT='3001'
+  const {handler}=await import('./server.js')
+  const calls=[]
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    calls.push(JSON.parse(options.body).message)
+    return Response.json({success:true,messages:[]})
+  })
+  async function lookup(message){
+    const req={method:'POST',url:'/api/message',headers:{host:'localhost:3001',origin:'http://localhost:3001','content-type':'application/json'},body:{message}}
+    const res={writeHead(status){this.status=status},end(){}}
+    await handler(req,res)
+    return res.status
+  }
+  for(const number of ['+91','+91123456789','+9112345678901','+91a123456789','1234567890','+9990123456789']){
+    assert.equal(await lookup(number),400)
+  }
+  assert.deepEqual(calls,[])
+  const valid=['+910123456789','+10123456789','+9710123456789']
+  for(const number of valid)assert.equal(await lookup(number),200)
+  assert.deepEqual(calls,valid)
+})

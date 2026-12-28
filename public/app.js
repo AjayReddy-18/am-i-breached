@@ -1,3 +1,4 @@
+import {callingCodes,isLookupNumber} from './phone.js'
 import {Records} from './records.js'
 const $=s=>document.querySelector(s)
 const icons={
@@ -24,7 +25,19 @@ function add(parent,tag,value='',cls=''){
  return el
 }
 let records=new Records(),busy=true,preview=false
-const card=$('article'), input=$('input')
+const card=$('article'), input=$('input'), code=$('#code')
+for(const prefix of callingCodes){
+ if(prefix!=='+91')code.add(new Option(prefix,prefix))
+}
+function updateSearch(){
+ $('#search').disabled=busy||!isLookupNumber(code.value+input.value)
+}
+input.oninput=()=>{
+ const digits=input.value.replace(/\D/g,'').slice(0,10)
+ if(input.value!==digits)input.value=digits
+ updateSearch()
+}
+code.onchange=updateSearch
 const groups=[
  ['phone','Contact details',['Mobile phone','Email','Telephone','Phone']],
  ['person','Personal details',['Date of birth','Father’s name','Registration date']],
@@ -40,7 +53,7 @@ function render(){
  const fields=items[index]
  $('#prev').disabled=busy||!index
  $('#next').disabled=busy||!more
- $('#search').disabled=busy
+ updateSearch()
  $('#count').textContent=fields?'Record '+(index+1)+' of '+items.length+(cursor?'+':''):''
  card.replaceChildren()
  if(!fields){
@@ -106,8 +119,8 @@ async function run(action){
 $('form').onsubmit=e=>{
  e.preventDefault()
  if(busy)return
- const message=input.value.replace(/[\s()-]/g,'')
- if(!/^\+?\d{5,15}$/.test(message))return notice('Enter a valid phone number including country code.')
+ const message=code.value+input.value
+ if(!isLookupNumber(message))return notice('Enter exactly 10 digits.')
  records=new Records()
  run(async()=>{
    records.append(await request('message',{message,pageLimit:1}))
@@ -133,7 +146,7 @@ try{
    throw Error(config?.error||'Could not verify the portal mode.')
  }
  preview=config.preview
- if(preview){input.value='+91 00000 00000';records.append(await request('message',{message:'+910000000000',pageLimit:1}))}
+ if(preview){input.value='0000000000';records.append(await request('message',{message:'+910000000000',pageLimit:1}))}
  mode.textContent=preview?'Demo mode':'API mode'
  busy=false
 }catch(e){

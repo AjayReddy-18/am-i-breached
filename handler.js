@@ -1,7 +1,8 @@
+import {isLookupNumber} from './public/phone.js'
 import {readFile} from 'node:fs/promises'
 import {demo} from './demo.js'
 
-const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/records.js','records.js'],['/print.svg','print.svg']])
+const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/records.js','records.js'],['/phone.js','phone.js'],['/print.svg','print.svg']])
 const types = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml'}
 
 export async function handler(req,res){
@@ -56,7 +57,7 @@ export async function handle(req,res,local){
     if(JSON.stringify(input).length>8192) return send(413,{})
     const first=path==='/api/message'
     const value=input?.[first?'message':'cursor']
-    if(typeof value!=='string'||!value.trim()||(first&&!/^\+?\d{5,15}$/.test(value))) return send(400,{})
+    if(typeof value!=='string'||!value.trim()||(first&&!isLookupNumber(value))) return send(400,{})
     if(preview) return send(200,demo(first?null:value))
     const result=await fetch(API_HOST.replace(/\/+$/,'')+path,{
       method:'POST',headers:{Authorization:'Bearer '+API_KEY,'Content-Type':'application/json'},
