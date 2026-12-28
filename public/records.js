@@ -19,6 +19,8 @@ export function parseRecords(data){
       const match=line.replace(/^[^\p{L}\p{N}]+/u,'').match(/^([\p{L}][\p{L}\p{M}\d ._()'’/#-]{0,64})[:：]\s*(.+)$/u)
       if(!match || !match[2].trim() || /^(https?|ftp)$/i.test(match[1])) continue
       const key=match[1].trim().toLowerCase()
+      // Bot footers can appear alone or alongside customer fields.
+      if(/^(?:(?:backup|mirror|telegram)\s+)?bot(?:\s+mirror)?$|^(?:bot\s+)?mirrors?(?:\s*\(.*\))?$/.test(key)) continue
       const label=aliases.get(key)??key[0].toUpperCase()+key.slice(1)
       fields.push([label,match[2].trim()])
     }

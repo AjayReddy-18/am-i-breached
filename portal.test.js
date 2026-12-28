@@ -10,6 +10,16 @@ test('filters noise, preserves repeated fields, colons and leading zeros',()=>{
     [['Telephone','0000'],['Address','One'],['Address','Two'],['State','Test'],['Other','12:30']]
   ])
 })
+test('bot footers never become records or fields on initial or cursor pages',async()=>{
+  const footer='🪞 Mirror (in case of removal of the bot): @example_bot'
+  const records=new Records()
+  records.append({messages:['Name: A\n\n'+footer,'Backup bot: https://t.me/example_bot'],pagination:{nextCursor:'next'}})
+  assert.equal(records.items.length,1)
+  await records.next(()=>({response:footer+'\nEmail: test@example.com\nMirror: @another_bot'}))
+  assert.deepEqual(records.items,[[['Full name','A']],[['Email','test@example.com']]])
+  assert.equal(records.index,1)
+  assert.equal(records.more,false)
+})
 test('fallback response and separate blocks',()=>{
   assert.equal(parseRecords({messages:[],response:'Name: A\r\n\r\nName: B'}).length,2)
 })
