@@ -95,3 +95,13 @@ test('only a recognized calling code plus exactly ten digits reaches the backend
   for(const number of valid)assert.equal(await lookup(number),200)
   assert.deepEqual(calls,valid)
 })
+
+test('country selector includes every supported prefix and defaults to India',async()=>{
+  const {readFile}=await import('node:fs/promises')
+  const {callingCodes}=await import('./public/phone.js')
+  const html=await readFile(new URL('./public/index.html',import.meta.url),'utf8')
+  const options=[...html.matchAll(/<option data-iso="([A-Z]{2})" value="(\+\d+)"( selected)?>\p{Regional_Indicator}{2} .+?<\/option>/gu)]
+  assert.equal(new Set(options.map(o=>o[1])).size,245)
+  assert.deepEqual(new Set(options.map(o=>o[2])),new Set(callingCodes))
+  assert.deepEqual(options.filter(o=>o[3]).map(o=>o.slice(1,3)),[['IN','+91']])
+})

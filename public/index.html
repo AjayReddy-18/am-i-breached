@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trace · Customer lookup</title>
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/app.js"></script>
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="module" src="/app.js?v=2"></script>
 <header><div class="wrap row">
 <strong class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 14V9Q4 4 9 4H14M22 4H27Q32 4 32 9V14M32 22V27Q32 32 27 32H22M14 32H9Q4 32 4 27V22"/><circle cx="18" cy="18" r="6"/></svg>Trace</strong>
 <span class="sub">Customer portal</span>
@@ -15,7 +15,255 @@
 <h1>Customer lookup</h1>
 <p>Select a country code and enter a 10-digit phone number.</p>
 <form>
-<select id="code" aria-label="Country calling code"><option selected>+91</option></select>
+<div class="country">
+  <select id="code" aria-label="Country calling code">
+    <option data-iso="AF" value="+93">🇦🇫 Afghanistan (+93)</option>
+    <option data-iso="AX" value="+358">🇦🇽 Åland Islands (+358)</option>
+    <option data-iso="AL" value="+355">🇦🇱 Albania (+355)</option>
+    <option data-iso="DZ" value="+213">🇩🇿 Algeria (+213)</option>
+    <option data-iso="AS" value="+1">🇦🇸 American Samoa (+1)</option>
+    <option data-iso="AD" value="+376">🇦🇩 Andorra (+376)</option>
+    <option data-iso="AO" value="+244">🇦🇴 Angola (+244)</option>
+    <option data-iso="AI" value="+1">🇦🇮 Anguilla (+1)</option>
+    <option data-iso="AG" value="+1">🇦🇬 Antigua &amp; Barbuda (+1)</option>
+    <option data-iso="AR" value="+54">🇦🇷 Argentina (+54)</option>
+    <option data-iso="AM" value="+374">🇦🇲 Armenia (+374)</option>
+    <option data-iso="AW" value="+297">🇦🇼 Aruba (+297)</option>
+    <option data-iso="AC" value="+247">🇦🇨 Ascension Island (+247)</option>
+    <option data-iso="AU" value="+61">🇦🇺 Australia (+61)</option>
+    <option data-iso="AT" value="+43">🇦🇹 Austria (+43)</option>
+    <option data-iso="AZ" value="+994">🇦🇿 Azerbaijan (+994)</option>
+    <option data-iso="BS" value="+1">🇧🇸 Bahamas (+1)</option>
+    <option data-iso="BH" value="+973">🇧🇭 Bahrain (+973)</option>
+    <option data-iso="BD" value="+880">🇧🇩 Bangladesh (+880)</option>
+    <option data-iso="BB" value="+1">🇧🇧 Barbados (+1)</option>
+    <option data-iso="BY" value="+375">🇧🇾 Belarus (+375)</option>
+    <option data-iso="BE" value="+32">🇧🇪 Belgium (+32)</option>
+    <option data-iso="BZ" value="+501">🇧🇿 Belize (+501)</option>
+    <option data-iso="BJ" value="+229">🇧🇯 Benin (+229)</option>
+    <option data-iso="BM" value="+1">🇧🇲 Bermuda (+1)</option>
+    <option data-iso="BT" value="+975">🇧🇹 Bhutan (+975)</option>
+    <option data-iso="BO" value="+591">🇧🇴 Bolivia (+591)</option>
+    <option data-iso="BA" value="+387">🇧🇦 Bosnia &amp; Herzegovina (+387)</option>
+    <option data-iso="BW" value="+267">🇧🇼 Botswana (+267)</option>
+    <option data-iso="BR" value="+55">🇧🇷 Brazil (+55)</option>
+    <option data-iso="IO" value="+246">🇮🇴 British Indian Ocean Territory (+246)</option>
+    <option data-iso="VG" value="+1">🇻🇬 British Virgin Islands (+1)</option>
+    <option data-iso="BN" value="+673">🇧🇳 Brunei (+673)</option>
+    <option data-iso="BG" value="+359">🇧🇬 Bulgaria (+359)</option>
+    <option data-iso="BF" value="+226">🇧🇫 Burkina Faso (+226)</option>
+    <option data-iso="BI" value="+257">🇧🇮 Burundi (+257)</option>
+    <option data-iso="KH" value="+855">🇰🇭 Cambodia (+855)</option>
+    <option data-iso="CM" value="+237">🇨🇲 Cameroon (+237)</option>
+    <option data-iso="CA" value="+1">🇨🇦 Canada (+1)</option>
+    <option data-iso="CV" value="+238">🇨🇻 Cape Verde (+238)</option>
+    <option data-iso="BQ" value="+599">🇧🇶 Caribbean Netherlands (+599)</option>
+    <option data-iso="KY" value="+1">🇰🇾 Cayman Islands (+1)</option>
+    <option data-iso="CF" value="+236">🇨🇫 Central African Republic (+236)</option>
+    <option data-iso="TD" value="+235">🇹🇩 Chad (+235)</option>
+    <option data-iso="CL" value="+56">🇨🇱 Chile (+56)</option>
+    <option data-iso="CN" value="+86">🇨🇳 China (+86)</option>
+    <option data-iso="CX" value="+61">🇨🇽 Christmas Island (+61)</option>
+    <option data-iso="CC" value="+61">🇨🇨 Cocos (Keeling) Islands (+61)</option>
+    <option data-iso="CO" value="+57">🇨🇴 Colombia (+57)</option>
+    <option data-iso="KM" value="+269">🇰🇲 Comoros (+269)</option>
+    <option data-iso="CG" value="+242">🇨🇬 Congo - Brazzaville (+242)</option>
+    <option data-iso="CD" value="+243">🇨🇩 Congo - Kinshasa (+243)</option>
+    <option data-iso="CK" value="+682">🇨🇰 Cook Islands (+682)</option>
+    <option data-iso="CR" value="+506">🇨🇷 Costa Rica (+506)</option>
+    <option data-iso="CI" value="+225">🇨🇮 Côte d’Ivoire (+225)</option>
+    <option data-iso="HR" value="+385">🇭🇷 Croatia (+385)</option>
+    <option data-iso="CU" value="+53">🇨🇺 Cuba (+53)</option>
+    <option data-iso="CW" value="+599">🇨🇼 Curaçao (+599)</option>
+    <option data-iso="CY" value="+357">🇨🇾 Cyprus (+357)</option>
+    <option data-iso="CZ" value="+420">🇨🇿 Czechia (+420)</option>
+    <option data-iso="DK" value="+45">🇩🇰 Denmark (+45)</option>
+    <option data-iso="DJ" value="+253">🇩🇯 Djibouti (+253)</option>
+    <option data-iso="DM" value="+1">🇩🇲 Dominica (+1)</option>
+    <option data-iso="DO" value="+1">🇩🇴 Dominican Republic (+1)</option>
+    <option data-iso="EC" value="+593">🇪🇨 Ecuador (+593)</option>
+    <option data-iso="EG" value="+20">🇪🇬 Egypt (+20)</option>
+    <option data-iso="SV" value="+503">🇸🇻 El Salvador (+503)</option>
+    <option data-iso="GQ" value="+240">🇬🇶 Equatorial Guinea (+240)</option>
+    <option data-iso="ER" value="+291">🇪🇷 Eritrea (+291)</option>
+    <option data-iso="EE" value="+372">🇪🇪 Estonia (+372)</option>
+    <option data-iso="SZ" value="+268">🇸🇿 Eswatini (+268)</option>
+    <option data-iso="ET" value="+251">🇪🇹 Ethiopia (+251)</option>
+    <option data-iso="FK" value="+500">🇫🇰 Falkland Islands (+500)</option>
+    <option data-iso="FO" value="+298">🇫🇴 Faroe Islands (+298)</option>
+    <option data-iso="FJ" value="+679">🇫🇯 Fiji (+679)</option>
+    <option data-iso="FI" value="+358">🇫🇮 Finland (+358)</option>
+    <option data-iso="FR" value="+33">🇫🇷 France (+33)</option>
+    <option data-iso="GF" value="+594">🇬🇫 French Guiana (+594)</option>
+    <option data-iso="PF" value="+689">🇵🇫 French Polynesia (+689)</option>
+    <option data-iso="GA" value="+241">🇬🇦 Gabon (+241)</option>
+    <option data-iso="GM" value="+220">🇬🇲 Gambia (+220)</option>
+    <option data-iso="GE" value="+995">🇬🇪 Georgia (+995)</option>
+    <option data-iso="DE" value="+49">🇩🇪 Germany (+49)</option>
+    <option data-iso="GH" value="+233">🇬🇭 Ghana (+233)</option>
+    <option data-iso="GI" value="+350">🇬🇮 Gibraltar (+350)</option>
+    <option data-iso="GR" value="+30">🇬🇷 Greece (+30)</option>
+    <option data-iso="GL" value="+299">🇬🇱 Greenland (+299)</option>
+    <option data-iso="GD" value="+1">🇬🇩 Grenada (+1)</option>
+    <option data-iso="GP" value="+590">🇬🇵 Guadeloupe (+590)</option>
+    <option data-iso="GU" value="+1">🇬🇺 Guam (+1)</option>
+    <option data-iso="GT" value="+502">🇬🇹 Guatemala (+502)</option>
+    <option data-iso="GG" value="+44">🇬🇬 Guernsey (+44)</option>
+    <option data-iso="GN" value="+224">🇬🇳 Guinea (+224)</option>
+    <option data-iso="GW" value="+245">🇬🇼 Guinea-Bissau (+245)</option>
+    <option data-iso="GY" value="+592">🇬🇾 Guyana (+592)</option>
+    <option data-iso="HT" value="+509">🇭🇹 Haiti (+509)</option>
+    <option data-iso="HN" value="+504">🇭🇳 Honduras (+504)</option>
+    <option data-iso="HK" value="+852">🇭🇰 Hong Kong (+852)</option>
+    <option data-iso="HU" value="+36">🇭🇺 Hungary (+36)</option>
+    <option data-iso="IS" value="+354">🇮🇸 Iceland (+354)</option>
+    <option data-iso="IN" value="+91" selected>🇮🇳 India (+91)</option>
+    <option data-iso="ID" value="+62">🇮🇩 Indonesia (+62)</option>
+    <option data-iso="IR" value="+98">🇮🇷 Iran (+98)</option>
+    <option data-iso="IQ" value="+964">🇮🇶 Iraq (+964)</option>
+    <option data-iso="IE" value="+353">🇮🇪 Ireland (+353)</option>
+    <option data-iso="IM" value="+44">🇮🇲 Isle of Man (+44)</option>
+    <option data-iso="IL" value="+972">🇮🇱 Israel (+972)</option>
+    <option data-iso="IT" value="+39">🇮🇹 Italy (+39)</option>
+    <option data-iso="JM" value="+1">🇯🇲 Jamaica (+1)</option>
+    <option data-iso="JP" value="+81">🇯🇵 Japan (+81)</option>
+    <option data-iso="JE" value="+44">🇯🇪 Jersey (+44)</option>
+    <option data-iso="JO" value="+962">🇯🇴 Jordan (+962)</option>
+    <option data-iso="KZ" value="+7">🇰🇿 Kazakhstan (+7)</option>
+    <option data-iso="KE" value="+254">🇰🇪 Kenya (+254)</option>
+    <option data-iso="KI" value="+686">🇰🇮 Kiribati (+686)</option>
+    <option data-iso="XK" value="+383">🇽🇰 Kosovo (+383)</option>
+    <option data-iso="KW" value="+965">🇰🇼 Kuwait (+965)</option>
+    <option data-iso="KG" value="+996">🇰🇬 Kyrgyzstan (+996)</option>
+    <option data-iso="LA" value="+856">🇱🇦 Laos (+856)</option>
+    <option data-iso="LV" value="+371">🇱🇻 Latvia (+371)</option>
+    <option data-iso="LB" value="+961">🇱🇧 Lebanon (+961)</option>
+    <option data-iso="LS" value="+266">🇱🇸 Lesotho (+266)</option>
+    <option data-iso="LR" value="+231">🇱🇷 Liberia (+231)</option>
+    <option data-iso="LY" value="+218">🇱🇾 Libya (+218)</option>
+    <option data-iso="LI" value="+423">🇱🇮 Liechtenstein (+423)</option>
+    <option data-iso="LT" value="+370">🇱🇹 Lithuania (+370)</option>
+    <option data-iso="LU" value="+352">🇱🇺 Luxembourg (+352)</option>
+    <option data-iso="MO" value="+853">🇲🇴 Macao (+853)</option>
+    <option data-iso="MG" value="+261">🇲🇬 Madagascar (+261)</option>
+    <option data-iso="MW" value="+265">🇲🇼 Malawi (+265)</option>
+    <option data-iso="MY" value="+60">🇲🇾 Malaysia (+60)</option>
+    <option data-iso="MV" value="+960">🇲🇻 Maldives (+960)</option>
+    <option data-iso="ML" value="+223">🇲🇱 Mali (+223)</option>
+    <option data-iso="MT" value="+356">🇲🇹 Malta (+356)</option>
+    <option data-iso="MH" value="+692">🇲🇭 Marshall Islands (+692)</option>
+    <option data-iso="MQ" value="+596">🇲🇶 Martinique (+596)</option>
+    <option data-iso="MR" value="+222">🇲🇷 Mauritania (+222)</option>
+    <option data-iso="MU" value="+230">🇲🇺 Mauritius (+230)</option>
+    <option data-iso="YT" value="+262">🇾🇹 Mayotte (+262)</option>
+    <option data-iso="MX" value="+52">🇲🇽 Mexico (+52)</option>
+    <option data-iso="FM" value="+691">🇫🇲 Micronesia (+691)</option>
+    <option data-iso="MD" value="+373">🇲🇩 Moldova (+373)</option>
+    <option data-iso="MC" value="+377">🇲🇨 Monaco (+377)</option>
+    <option data-iso="MN" value="+976">🇲🇳 Mongolia (+976)</option>
+    <option data-iso="ME" value="+382">🇲🇪 Montenegro (+382)</option>
+    <option data-iso="MS" value="+1">🇲🇸 Montserrat (+1)</option>
+    <option data-iso="MA" value="+212">🇲🇦 Morocco (+212)</option>
+    <option data-iso="MZ" value="+258">🇲🇿 Mozambique (+258)</option>
+    <option data-iso="MM" value="+95">🇲🇲 Myanmar (Burma) (+95)</option>
+    <option data-iso="NA" value="+264">🇳🇦 Namibia (+264)</option>
+    <option data-iso="NR" value="+674">🇳🇷 Nauru (+674)</option>
+    <option data-iso="NP" value="+977">🇳🇵 Nepal (+977)</option>
+    <option data-iso="NL" value="+31">🇳🇱 Netherlands (+31)</option>
+    <option data-iso="NC" value="+687">🇳🇨 New Caledonia (+687)</option>
+    <option data-iso="NZ" value="+64">🇳🇿 New Zealand (+64)</option>
+    <option data-iso="NI" value="+505">🇳🇮 Nicaragua (+505)</option>
+    <option data-iso="NE" value="+227">🇳🇪 Niger (+227)</option>
+    <option data-iso="NG" value="+234">🇳🇬 Nigeria (+234)</option>
+    <option data-iso="NU" value="+683">🇳🇺 Niue (+683)</option>
+    <option data-iso="NF" value="+672">🇳🇫 Norfolk Island (+672)</option>
+    <option data-iso="KP" value="+850">🇰🇵 North Korea (+850)</option>
+    <option data-iso="MK" value="+389">🇲🇰 North Macedonia (+389)</option>
+    <option data-iso="MP" value="+1">🇲🇵 Northern Mariana Islands (+1)</option>
+    <option data-iso="NO" value="+47">🇳🇴 Norway (+47)</option>
+    <option data-iso="OM" value="+968">🇴🇲 Oman (+968)</option>
+    <option data-iso="PK" value="+92">🇵🇰 Pakistan (+92)</option>
+    <option data-iso="PW" value="+680">🇵🇼 Palau (+680)</option>
+    <option data-iso="PS" value="+970">🇵🇸 Palestine (+970)</option>
+    <option data-iso="PA" value="+507">🇵🇦 Panama (+507)</option>
+    <option data-iso="PG" value="+675">🇵🇬 Papua New Guinea (+675)</option>
+    <option data-iso="PY" value="+595">🇵🇾 Paraguay (+595)</option>
+    <option data-iso="PE" value="+51">🇵🇪 Peru (+51)</option>
+    <option data-iso="PH" value="+63">🇵🇭 Philippines (+63)</option>
+    <option data-iso="PL" value="+48">🇵🇱 Poland (+48)</option>
+    <option data-iso="PT" value="+351">🇵🇹 Portugal (+351)</option>
+    <option data-iso="PR" value="+1">🇵🇷 Puerto Rico (+1)</option>
+    <option data-iso="QA" value="+974">🇶🇦 Qatar (+974)</option>
+    <option data-iso="RE" value="+262">🇷🇪 Réunion (+262)</option>
+    <option data-iso="RO" value="+40">🇷🇴 Romania (+40)</option>
+    <option data-iso="RU" value="+7">🇷🇺 Russia (+7)</option>
+    <option data-iso="RW" value="+250">🇷🇼 Rwanda (+250)</option>
+    <option data-iso="WS" value="+685">🇼🇸 Samoa (+685)</option>
+    <option data-iso="SM" value="+378">🇸🇲 San Marino (+378)</option>
+    <option data-iso="ST" value="+239">🇸🇹 São Tomé &amp; Príncipe (+239)</option>
+    <option data-iso="SA" value="+966">🇸🇦 Saudi Arabia (+966)</option>
+    <option data-iso="SN" value="+221">🇸🇳 Senegal (+221)</option>
+    <option data-iso="RS" value="+381">🇷🇸 Serbia (+381)</option>
+    <option data-iso="SC" value="+248">🇸🇨 Seychelles (+248)</option>
+    <option data-iso="SL" value="+232">🇸🇱 Sierra Leone (+232)</option>
+    <option data-iso="SG" value="+65">🇸🇬 Singapore (+65)</option>
+    <option data-iso="SX" value="+1">🇸🇽 Sint Maarten (+1)</option>
+    <option data-iso="SK" value="+421">🇸🇰 Slovakia (+421)</option>
+    <option data-iso="SI" value="+386">🇸🇮 Slovenia (+386)</option>
+    <option data-iso="SB" value="+677">🇸🇧 Solomon Islands (+677)</option>
+    <option data-iso="SO" value="+252">🇸🇴 Somalia (+252)</option>
+    <option data-iso="ZA" value="+27">🇿🇦 South Africa (+27)</option>
+    <option data-iso="KR" value="+82">🇰🇷 South Korea (+82)</option>
+    <option data-iso="SS" value="+211">🇸🇸 South Sudan (+211)</option>
+    <option data-iso="ES" value="+34">🇪🇸 Spain (+34)</option>
+    <option data-iso="LK" value="+94">🇱🇰 Sri Lanka (+94)</option>
+    <option data-iso="BL" value="+590">🇧🇱 St. Barthélemy (+590)</option>
+    <option data-iso="SH" value="+290">🇸🇭 St. Helena (+290)</option>
+    <option data-iso="KN" value="+1">🇰🇳 St. Kitts &amp; Nevis (+1)</option>
+    <option data-iso="LC" value="+1">🇱🇨 St. Lucia (+1)</option>
+    <option data-iso="MF" value="+590">🇲🇫 St. Martin (+590)</option>
+    <option data-iso="PM" value="+508">🇵🇲 St. Pierre &amp; Miquelon (+508)</option>
+    <option data-iso="VC" value="+1">🇻🇨 St. Vincent &amp; Grenadines (+1)</option>
+    <option data-iso="SD" value="+249">🇸🇩 Sudan (+249)</option>
+    <option data-iso="SR" value="+597">🇸🇷 Suriname (+597)</option>
+    <option data-iso="SJ" value="+47">🇸🇯 Svalbard &amp; Jan Mayen (+47)</option>
+    <option data-iso="SE" value="+46">🇸🇪 Sweden (+46)</option>
+    <option data-iso="CH" value="+41">🇨🇭 Switzerland (+41)</option>
+    <option data-iso="SY" value="+963">🇸🇾 Syria (+963)</option>
+    <option data-iso="TW" value="+886">🇹🇼 Taiwan (+886)</option>
+    <option data-iso="TJ" value="+992">🇹🇯 Tajikistan (+992)</option>
+    <option data-iso="TZ" value="+255">🇹🇿 Tanzania (+255)</option>
+    <option data-iso="TH" value="+66">🇹🇭 Thailand (+66)</option>
+    <option data-iso="TL" value="+670">🇹🇱 Timor-Leste (+670)</option>
+    <option data-iso="TG" value="+228">🇹🇬 Togo (+228)</option>
+    <option data-iso="TK" value="+690">🇹🇰 Tokelau (+690)</option>
+    <option data-iso="TO" value="+676">🇹🇴 Tonga (+676)</option>
+    <option data-iso="TT" value="+1">🇹🇹 Trinidad &amp; Tobago (+1)</option>
+    <option data-iso="TA" value="+290">🇹🇦 Tristan da Cunha (+290)</option>
+    <option data-iso="TN" value="+216">🇹🇳 Tunisia (+216)</option>
+    <option data-iso="TR" value="+90">🇹🇷 Türkiye (+90)</option>
+    <option data-iso="TM" value="+993">🇹🇲 Turkmenistan (+993)</option>
+    <option data-iso="TC" value="+1">🇹🇨 Turks &amp; Caicos Islands (+1)</option>
+    <option data-iso="TV" value="+688">🇹🇻 Tuvalu (+688)</option>
+    <option data-iso="VI" value="+1">🇻🇮 U.S. Virgin Islands (+1)</option>
+    <option data-iso="UG" value="+256">🇺🇬 Uganda (+256)</option>
+    <option data-iso="UA" value="+380">🇺🇦 Ukraine (+380)</option>
+    <option data-iso="AE" value="+971">🇦🇪 United Arab Emirates (+971)</option>
+    <option data-iso="GB" value="+44">🇬🇧 United Kingdom (+44)</option>
+    <option data-iso="US" value="+1">🇺🇸 United States (+1)</option>
+    <option data-iso="UY" value="+598">🇺🇾 Uruguay (+598)</option>
+    <option data-iso="UZ" value="+998">🇺🇿 Uzbekistan (+998)</option>
+    <option data-iso="VU" value="+678">🇻🇺 Vanuatu (+678)</option>
+    <option data-iso="VA" value="+39">🇻🇦 Vatican City (+39)</option>
+    <option data-iso="VE" value="+58">🇻🇪 Venezuela (+58)</option>
+    <option data-iso="VN" value="+84">🇻🇳 Vietnam (+84)</option>
+    <option data-iso="WF" value="+681">🇼🇫 Wallis &amp; Futuna (+681)</option>
+    <option data-iso="EH" value="+212">🇪🇭 Western Sahara (+212)</option>
+    <option data-iso="YE" value="+967">🇾🇪 Yemen (+967)</option>
+    <option data-iso="ZM" value="+260">🇿🇲 Zambia (+260)</option>
+    <option data-iso="ZW" value="+263">🇿🇼 Zimbabwe (+263)</option>
+  </select>
+</div>
 <label><i data-icon="phone"></i><input aria-label="Phone number" autocomplete="off" type="tel" inputmode="numeric" placeholder="10-digit number" required pattern="[0-9]{10}" maxlength="10"></label>
 <button class="primary" id="search" disabled><i data-icon="search"></i>Search</button></form>
 </section>

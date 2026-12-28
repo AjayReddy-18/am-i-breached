@@ -1,4 +1,4 @@
-import {callingCodes,isLookupNumber} from './phone.js'
+import {isLookupNumber} from './phone.js'
 import {Records} from './records.js'
 const $=s=>document.querySelector(s)
 const icons={
@@ -25,10 +25,7 @@ function add(parent,tag,value='',cls=''){
  return el
 }
 let records=new Records(),busy=true,preview=false
-const card=$('article'), input=$('input'), code=$('#code')
-for(const prefix of callingCodes){
- if(prefix!=='+91')code.add(new Option(prefix,prefix))
-}
+const card=$('article'), input=$('input[type=tel]'), code=$('#code')
 function updateSearch(){
  $('#search').disabled=busy||!isLookupNumber(code.value+input.value)
 }
@@ -38,6 +35,7 @@ input.oninput=()=>{
  updateSearch()
 }
 code.onchange=updateSearch
+installCountryPicker(code)
 const groups=[
  ['phone','Contact details',['Mobile phone','Email','Telephone','Phone']],
  ['person','Personal details',['Date of birth','Father’s name','Registration date']],
@@ -155,3 +153,105 @@ try{
  notice(e.message+' Refresh to retry.')
 }
 render()
+
+// Enhance the complete native select while keeping it as the form's source of truth.
+function installCountryPicker(select){
+ const root=select.parentElement
+ const trigger=add(root,'button','','country-trigger')
+ trigger.type='button'
+ trigger.setAttribute('aria-haspopup','listbox')
+ trigger.setAttribute('aria-expanded','false')
+ const panel=add(root,'div','','country-panel')
+ panel.hidden=true
+ const filter=add(panel,'input')
+ filter.type='search'
+ filter.placeholder='Search country or code'
+ filter.autocomplete='off'
+ filter.setAttribute('aria-label',filter.placeholder)
+ filter.setAttribute('role','combobox')
+ filter.setAttribute('aria-expanded','true')
+ filter.setAttribute('aria-controls','countries')
+ const list=add(panel,'div','','country-list')
+ list.id='countries'
+ list.setAttribute('role','listbox')
+ list.setAttribute('aria-label','Countries and calling codes')
+ const empty=add(panel,'div','No countries found','country-empty')
+ empty.setAttribute('role','status')
+ const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
+ const aliases={GB:'uk britain',US:'usa america',AE:'uae',TR:'turkey',MO:'macau'}
+ const rows=Array.from(select.options,option=>{
+   const iso=option.dataset.iso
+   const text=option.textContent
+   const flag=text.split(' ')[0]
+   const name=text.slice(flag.length+1,text.lastIndexOf(' ('))
+   const row=add(list,'div','','country-row')
+   row.id='country-'+iso
+   row.setAttribute('role','option')
+   add(row,'span',flag,'flag').setAttribute('aria-hidden','true')
+   add(row,'span',name)
+   add(row,'span',option.value,'prefix')
+   row.onclick=()=>choose(option)
+   return {row,option,flag,name,keywords:normalize([name,iso,option.value,aliases[iso]].join(' '))}
+ })
+ let visible=[],active
+ function display(){
+   const selected=rows[select.selectedIndex]
+   trigger.replaceChildren()
+   add(trigger,'span',selected.flag,'flag').setAttribute('aria-hidden','true')
+   add(trigger,'span',selected.name,'country-name')
+   add(trigger,'span',select.value,'prefix')
+   trigger.append(icon('right'))
+   trigger.setAttribute('aria-label','Country calling code, '+selected.name+' '+select.value)
+   for(const item of rows)item.row.setAttribute('aria-selected',String(item===selected))
+ }
+ function focusRow(item){
+   active?.row.classList.remove('highlight')
+   active=item
+   if(!item){filter.removeAttribute('aria-activedescendant');return}
+   item.row.classList.add('highlight')
+   filter.setAttribute('aria-activedescendant',item.row.id)
+   item.row.scrollIntoView({block:'nearest'})
+ }
+ function refresh(){
+   const query=normalize(filter.value)
+   visible=rows.filter(item=>{
+     item.row.hidden=!item.keywords.includes(query)
+     return !item.row.hidden
+   })
+   empty.hidden=visible.length>0
+   focusRow(query?visible[0]:rows[select.selectedIndex])
+ }
+ function close(){
+   panel.hidden=true
+   trigger.setAttribute('aria-expanded','false')
+ }
+ function choose(option){
+   select.selectedIndex=option.index
+   select.dispatchEvent(new Event('change',{bubbles:true}))
+   close()
+   input.focus()
+ }
+ trigger.onclick=()=>{
+   if(!panel.hidden)return close()
+   panel.hidden=false
+   trigger.setAttribute('aria-expanded','true')
+   filter.value=''
+   filter.focus()
+   refresh()
+ }
+ filter.oninput=refresh
+ filter.onkeydown=e=>{
+   if(e.key==='Escape'){e.preventDefault();close();trigger.focus()}
+   if(e.key==='Enter'){e.preventDefault();if(active)choose(active.option)}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     e.preventDefault()
+     const next=visible.indexOf(active)+(e.key==='ArrowDown'?1:-1)
+     focusRow(visible[Math.max(0,Math.min(next,visible.length-1))])
+   }
+ }
+ document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()})
+ document.addEventListener('focusin',e=>{if(!root.contains(e.target))close()})
+ select.addEventListener('change',display)
+ display()
+ select.hidden=true
+}
