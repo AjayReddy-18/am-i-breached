@@ -1,12 +1,6 @@
-import {createHash,timingSafeEqual} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {demo} from './demo.js'
 
-function authorized(header,password){
-  const expected='Basic '+Buffer.from('trace:'+password).toString('base64')
-  const digest=value=>createHash('sha256').update(value).digest()
-  return timingSafeEqual(digest(header||''),digest(expected))
-}
 const files = new Map([['/','index.html'],['/style.css','style.css'],['/app.js','app.js'],['/records.js','records.js'],['/print.svg','print.svg']])
 const types = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml'}
 
@@ -23,7 +17,7 @@ export async function handle(req,res,local){
   }
   try {
     const path=req.url.split('?')[0]
-    const {API_HOST,API_KEY,PORTAL_PASSWORD}=process.env
+    const {API_HOST,API_KEY}=process.env
     const preview=!API_HOST && !API_KEY
     const host=req.headers.host
     const port=process.env.PORT||3001
@@ -40,12 +34,8 @@ export async function handle(req,res,local){
     }
     if(!preview){
       if(!API_HOST||!API_KEY) return send(503,{error:'Configure both API_HOST and API_KEY.'})
-      if(!local && (!/^https:\/\//i.test(API_HOST)||!PORTAL_PASSWORD?.trim())){
-        return send(503,{error:'Configure an HTTPS API_HOST and PORTAL_PASSWORD before enabling live access.'})
-      }
-      if(PORTAL_PASSWORD && !authorized(req.headers.authorization,PORTAL_PASSWORD)){
-        res.setHeader('WWW-Authenticate','Basic realm="Trace portal", charset="UTF-8"')
-        return send(401,{error:'Sign in to access customer records.'})
+      if(!local && !/^https:\/\//i.test(API_HOST)){
+        return send(503,{error:'Configure an HTTPS API_HOST before enabling live access.'})
       }
     }
     if(mode) return send(200,{preview})
