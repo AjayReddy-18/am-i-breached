@@ -46,7 +46,7 @@ function render(){
  if(!fields){
    const empty=add(card,'div','','empty')
    empty.append(icon('search'))
-   add(empty,'h2',busy?'Searching…':cursor?'No fields on this page':'No records to display')
+   add(empty,'h2',busy&&!$('#notice').hidden?'Portal unavailable':busy?'Searching…':cursor?'No fields on this page':'No records to display')
    add(empty,'p',cursor?'Select Next to check the next page.':'Search for a customer by phone number.')
    return
  }
@@ -125,9 +125,12 @@ $('#help').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
 $('#search').disabled=true
 try{
- preview=(await (await fetch('/mode')).json()).preview
+ const response=await fetch('/api/mode')
+ const config=await response.json()
+ if(!response.ok)throw Error(config.error||'Unable to initialize the portal.')
+ preview=config.preview
  $('#mode').textContent=preview?'Demo mode':'API mode'
  if(preview){input.value='+91 00000 00000';records.append(await request('message',{message:'+910000000000',pageLimit:1}))}
-}catch{notice('Unable to initialize the portal. Refresh to retry.')}
-busy=false
+ busy=false
+}catch(e){notice(e.message+' Refresh to retry.')}
 render()
