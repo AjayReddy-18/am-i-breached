@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · Customer lookup</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<header><div class="wrap row">
+<strong class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M4 14V9Q4 4 9 4H14M22 4H27Q32 4 32 9V14M32 22V27Q32 32 27 32H22M14 32H9Q4 32 4 27V22"/><circle cx="18" cy="18" r="6"/></svg>Trace</strong>
+<span class="sub">Customer portal</span>
+<span id="mode"></span><button id="help" aria-label="Help"><i data-icon="help"></i>Help</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<h1>Customer lookup</h1>
+<p>Enter a phone number with country code to find customer records.</p>
+<form><label><i data-icon="phone"></i><input aria-label="Phone number" autocomplete="off" type="tel" placeholder="+91 00000 00000" required maxlength="30"></label>
+<button class="primary" id="search"><i data-icon="search"></i>Search</button></form>
+</section>
+<div class="row toolbar"><h2>Customer records</h2><span id="count" aria-live="polite"></span>
+<div class="nav"><button id="prev" disabled><i data-icon="left"></i>Previous</button><button id="next" disabled>Next<i data-icon="right"></i></button></div></div>
+<div id="notice" role="status" hidden></div>
+<article></article>
+</main>
+<dialog><h2>Using Trace</h2><p>Search by phone number, including the country code. Use Next to browse matches and load another page when available. Previous returns to records already loaded.</p><p>Demo mode shows fictional records for every search. Copy record places all displayed fields on your clipboard.</p><button class="primary" id="close">Got it</button></dialog>
+</html>
