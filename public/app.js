@@ -124,13 +124,21 @@ $('#next').onclick=()=>run(async()=>{
 $('#help').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
 $('#search').disabled=true
+const mode=$('#mode')
 try{
- const response=await fetch('/api/mode')
- const config=await response.json()
- if(!response.ok)throw Error(config.error||'Unable to initialize the portal.')
+ const response=await fetch('/api/mode',{cache:'no-store'})
+ const config=await response.json().catch(()=>null)
+ if(!response.ok || typeof config?.preview!=='boolean'){
+   mode.textContent=response.status===401?'Sign in required':response.status===503?'Setup required':'Unavailable'
+   throw Error(config?.error||'Could not verify the portal mode.')
+ }
  preview=config.preview
- $('#mode').textContent=preview?'Demo mode':'API mode'
  if(preview){input.value='+91 00000 00000';records.append(await request('message',{message:'+910000000000',pageLimit:1}))}
+ mode.textContent=preview?'Demo mode':'API mode'
  busy=false
-}catch(e){notice(e.message+' Refresh to retry.')}
+}catch(e){
+ if(mode.textContent==='Checking…')mode.textContent='Unavailable'
+ mode.dataset.error='true'
+ notice(e.message+' Refresh to retry.')
+}
 render()
